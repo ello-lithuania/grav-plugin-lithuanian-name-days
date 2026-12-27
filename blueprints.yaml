@@ -1,0 +1,76 @@
+name: Lithuanian Name Days
+slug: lithuanian-name-days
+type: plugin
+version: 1.0.0
+description: "Shows whose name day it is in Lithuania today and on the next days. The names for all 366 days are in the plugin, so nothing is loaded from other servers."
+icon: calendar
+author:
+  name: Justas Arbatauskis
+  email: labas@dovanasuvardu.lt
+  url: https://dovanasuvardu.lt/
+homepage: https://github.com/ello-lithuania/grav-plugin-lithuanian-name-days
+keywords: name days, namedays, vardadieniai, lithuania, lithuanian, calendar, today, shortcode, twig
+bugs: https://github.com/ello-lithuania/grav-plugin-lithuanian-name-days/issues
+docs: https://dovanasuvardu.lt/vardadieniai/
+license: MIT
+
+compatibility:
+  grav: ['1.7', '2.0']
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
+    days:
+      type: number
+      label: PLUGIN_LITHUANIAN_NAME_DAYS.DAYS
+      help: PLUGIN_LITHUANIAN_NAME_DAYS.DAYS_HELP
+      default: 1
+      validate:
+        type: int
+        min: 1
+        max: 7
+
+    limit:
+      type: number
+      label: PLUGIN_LITHUANIAN_NAME_DAYS.LIMIT
+      help: PLUGIN_LITHUANIAN_NAME_DAYS.LIMIT_HELP
+      default: 0
+      validate:
+        type: int
+        min: 0
+        max: 50
+
+    show_date:
+      type: toggle
+      label: PLUGIN_LITHUANIAN_NAME_DAYS.SHOW_DATE
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.YES
+        0: PLUGIN_ADMIN.NO
+      validate:
+        type: bool
+
+    language:
+      type: select
+      label: PLUGIN_LITHUANIAN_NAME_DAYS.LANGUAGE
+      help: PLUGIN_LITHUANIAN_NAME_DAYS.LANGUAGE_HELP
+      default: ''
+      options:
+        '': PLUGIN_LITHUANIAN_NAME_DAYS.LANGUAGE_AUTO
+        en: English
+        lt: Lietuvių
